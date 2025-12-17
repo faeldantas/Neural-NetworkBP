@@ -1,8 +1,9 @@
 import numpy as np
 from sklearn.datasets import load_breast_cancer
+import matplotlib.pyplot as plt
 
 # ======================================================
-# REDE NEURAL COM BACKPROPAGATION (DO ZERO)
+# REDE NEURAL COM BACKPROPAGATION
 # ======================================================
 
 class NeuralNetwork:
@@ -15,6 +16,8 @@ class NeuralNetwork:
 
         self.W2 = np.random.randn(hidden_size, 1) * 0.01
         self.b2 = np.zeros((1, 1))
+
+        # self.loss_history = []
 
     # -------------------------
     # Funções de ativação
@@ -76,14 +79,28 @@ class NeuralNetwork:
     # -------------------------
     # Treinamento
     # -------------------------
+
     def fit(self, X, y, epochs):
+        self.loss_history = []
+
         for epoch in range(epochs):
             y_pred = self.forward(X)
             loss = self.compute_loss(y, y_pred)
             self.backward(X, y)
 
+            self.loss_history.append(loss)
+
             if epoch % 100 == 0:
                 print(f"Epoch {epoch} | Loss: {loss:.4f}")
+            
+        #plotar gráfico epoch x loss
+        plt.figure()
+        plt.plot(nn.loss_history)
+        plt.xlabel("Épocas")
+        plt.ylabel("Loss")
+        plt.title("Curva de Aprendizado - Rede Neural")
+        plt.show()
+
 
     # -------------------------
     # Predição
@@ -158,3 +175,5 @@ if __name__ == "__main__":
     print(f"Precisão : {prec:.4f}")
     print(f"Recall   : {rec:.4f}")
     print(f"F1-score : {f1:.4f}")
+
+
